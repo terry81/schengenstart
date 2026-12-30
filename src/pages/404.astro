@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { staticPath, localePath } from '../i18n/locales';
+import { t } from '../i18n';
+
+const dict = t('ru');
+const en = t('en');
+---
+
+<Base locale="ru" title={dict.notFound.title} description={dict.notFound.text} path="/404/" alternates={[]} noindex>
+  <section class="section">
+    <div class="wrap narrow">
+      <h1>{dict.notFound.h1}</h1>
+      <p class="lead">{dict.notFound.text}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={staticPath('ru', 'quiz')}>{dict.cta.quiz}</a>
+        <a class="btn btn--ghost" href={localePath('ru')}>{dict.common.home}</a>
+      </div>
+      <hr />
+      <h2 lang="en">{en.notFound.h1}</h2>
+      <p lang="en">{en.notFound.text}</p>
+      <div class="btn-row" lang="en">
+        <a class="btn btn--primary" href={staticPath('en', 'quiz')}>{en.cta.quiz}</a>
+        <a class="btn btn--ghost" href={localePath('en')}>{en.common.home}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  hr {
+    margin: 3rem 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+</style>

@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import LawyerBadge from '../components/LawyerBadge.astro';
+import { site } from '../config/site';
+import { staticPath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+import type { Alternate } from '../lib/registry';
+import { breadcrumbs, webPage } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  alternates: Alternate[];
+}
+const { locale, path, alternates } = Astro.props;
+const dict = t(locale);
+const p = dict.contacts;
+const crumbs = [
+  { name: dict.common.home, path: staticPath(locale, 'home') },
+  { name: p.h1, path },
+];
+const mailto = `mailto:${site.email}?${new URLSearchParams({ subject: p.emailSubject, body: p.emailTemplate })
+  .toString()
+  .replace(/\+/g, '%20')
+  .replace(/%0A/g, '%0D%0A')}`;
+const phoneHref = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
+const addressLine = [site.address.street, `${site.address.postalCode} ${site.address.city}`.trim()].filter(Boolean).join(', ');
+const officeLine = site.address.street ? addressLine : p.city;
+const mapHref = site.address.street
+  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${addressLine}, Bulgaria`)}`
+  : '';
+---
+
+<Base
+  locale={locale}
+  title={p.title}
+  description={p.description}
+  path={path}
+  alternates={alternates}
+  jsonLd={[webPage(path, p.title, p.description, locale, 'ContactPage'), breadcrumbs(crumbs)]}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>{p.h1}</h1>
+      <p class="lead">{p.lead}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap layout-aside">
+      <div class="card email-card">
+        <h2>{p.emailTitle}</h2>
+        {
+          site.email && (
+            <p class="address">
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </p>
+          )
+        }
+        <p>{p.emailText}</p>
+        <ul class="checklist">
+          {p.emailPoints.map((x) => <li>{x}</li>)}
+        </ul>
+        {site.email && <a class="btn btn--primary" href={mailto}>{p.emailButton}</a>}
+        <h3 class="docs">{p.docsTitle}</h3>
+        <p class="small muted">{p.docsText}</p>
+      </div>
+
+      <aside class="side">
+        <LawyerBadge locale={locale} />
+        {
+          site.phone && (
+            <div class="card">
+              <h2 class="side-title">{p.phoneTitle}</h2>
+              <p class="phone">
+                <a href={phoneHref}>{site.phone}</a>
+              </p>
+              <p class="small muted">{p.phoneText}</p>
+            </div>
+          )
+        }
+        <div class="card">
+          <h2 class="side-title">{p.officeTitle}</h2>
+          <p>{officeLine}</p>
+          {
+            mapHref && (
+              <p>
+                <a href={mapHref} target="_blank" rel="noopener">
+                  {p.mapLink} →
+                </a>
+              </p>
+            )
+          }
+          <h3>{p.hoursTitle}</h3>
+          <p class="hours">{p.hours}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .email-card {
+    padding: 2rem;
+    box-shadow: var(--shadow);
+  }
+
+  .address {
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+    margin-bottom: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .address a {
+    color: var(--navy-900);
+    text-decoration-color: var(--gold-500);
+  }
+
+  .docs {
+    margin-top: 2rem;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .side :global(.badge) {
+    border-radius: var(--radius);
+  }
+
+  .side-title {
+    font-size: 1.25rem;
+  }
+
+  .phone {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .hours {
+    margin-bottom: 0;
+  }
+</style>

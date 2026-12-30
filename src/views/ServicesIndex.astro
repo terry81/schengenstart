@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { staticPath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+import { getServices, type Alternate } from '../lib/registry';
+import { breadcrumbs, webPage } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  alternates: Alternate[];
+}
+const { locale, path, alternates } = Astro.props;
+const dict = t(locale);
+const p = dict.servicesPage;
+const services = await getServices(locale);
+const crumbs = [
+  { name: dict.common.home, path: staticPath(locale, 'home') },
+  { name: dict.nav.services, path },
+];
+---
+
+<Base
+  locale={locale}
+  title={p.title}
+  description={p.description}
+  path={path}
+  alternates={alternates}
+  jsonLd={[webPage(path, p.title, p.description, locale, 'CollectionPage'), breadcrumbs(crumbs)]}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>{p.h1}</h1>
+      <p class="lead">{p.lead}</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid--3">
+        {services.map((s) => <ServiceCard locale={locale} entry={s} />)}
+      </div>
+      <h2 class="extra-title">{p.extraTitle}</h2>
+      <ul class="checklist extra">
+        {p.extra.map((x) => <li>{x}</li>)}
+      </ul>
+    </div>
+  </section>
+  <CtaBand locale={locale} />
+</Base>
+
+<style>
+  .extra-title {
+    margin-top: 3rem;
+  }
+
+  .extra {
+    columns: 2 280px;
+  }
+</style>

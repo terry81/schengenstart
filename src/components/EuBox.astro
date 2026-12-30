@@ -1,0 +1,33 @@
+---
+interface Props {
+  title: string;
+  points: string[];
+}
+const { title, points } = Astro.props;
+---
+
+<aside class="eu-box">
+  <h2>{title}</h2>
+  <ul class="checklist">
+    {points.map((p) => <li>{p}</li>)}
+  </ul>
+</aside>
+
+<style>
+  .eu-box {
+    margin-top: 2.5rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radius);
+    background: var(--navy-800);
+    color: var(--navy-100);
+  }
+
+  .eu-box h2 {
+    color: var(--white);
+    font-size: 1.4rem;
+  }
+
+  .eu-box ul {
+    margin: 0;
+  }
+</style>

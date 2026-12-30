@@ -1,0 +1,189 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site } from '../config/site';
+import { staticPath, servicePath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+import { getServices, type Alternate } from '../lib/registry';
+import { breadcrumbs, webPage } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  alternates: Alternate[];
+}
+const { locale, path, alternates } = Astro.props;
+const dict = t(locale);
+const q = dict.quiz;
+const services = await getServices(locale);
+const crumbs = [
+  { name: dict.common.home, path: staticPath(locale, 'home') },
+  { name: q.h1, path },
+];
+const data = {
+  routes: Object.fromEntries(
+    services.map((s) => [s.data.key, { title: s.data.title, url: servicePath(locale, s.data.url), eu: s.data.eu[0] }]),
+  ),
+  notes: q.notes,
+  questions: q.questions.map((x) => ({ id: x.id, label: x.label, options: x.options })),
+  text: {
+    required: q.required,
+    noMatch: q.noMatch,
+    copied: q.copied,
+    copy: q.copy,
+    intro: q.summaryIntro,
+    routes: q.summaryRoutes,
+    readMore: dict.common.readMore,
+  },
+  channels: {
+    telegram: site.telegram ? `https://t.me/${site.telegram}` : '',
+    whatsapp: site.whatsapp ? `https://wa.me/${site.whatsapp.replace(/\D/g, '')}` : '',
+    email: site.email,
+    emailSubject: q.resultTitle,
+  },
+};
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<Base
+  locale={locale}
+  title={q.title}
+  description={q.description}
+  path={path}
+  alternates={alternates}
+  jsonLd={[webPage(path, q.title, q.description, locale), breadcrumbs(crumbs)]}
+>
+  <header class="page-head">
+    <div class="wrap narrow">
+      <Breadcrumbs items={crumbs} />
+      <h1>{q.h1}</h1>
+      <p class="lead">{q.lead}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <form id="quiz" class="quiz" novalidate>
+        {
+          q.questions.map((question, i) => (
+            <fieldset>
+              <legend>
+                <span class="num">{i + 1}</span>
+                {question.label}
+              </legend>
+              <div class="options">
+                {question.options.map((o) => (
+                  <label>
+                    <input type="radio" name={question.id} value={o.value} required />
+                    <span>{o.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
+        <p class="error" id="quiz-error" role="alert" tabindex="-1" hidden>{q.required}</p>
+        <button class="btn btn--primary" type="submit">{q.submit}</button>
+      </form>
+
+      <section id="quiz-result" class="result" hidden aria-live="polite">
+        <h2>{q.resultTitle}</h2>
+        <p class="muted">{q.resultLead}</p>
+        <div id="quiz-routes" class="grid"></div>
+        <div id="quiz-notes-wrap" hidden>
+          <h3>{q.notesTitle}</h3>
+          <ul id="quiz-notes" class="checklist"></ul>
+        </div>
+        <div class="card next">
+          <h3>{q.nextTitle}</h3>
+          <p>{q.nextText}</p>
+          <div class="btn-row" id="quiz-actions">
+            <a class="btn btn--primary" id="quiz-mail" hidden>{site.email}</a>
+            <a class="btn btn--ghost" id="quiz-wa" hidden target="_blank" rel="noopener">{dict.cta.whatsapp}</a>
+            <a class="btn btn--ghost" id="quiz-tg" hidden target="_blank" rel="noopener">{dict.cta.telegram}</a>
+            <button class="btn btn--ghost" type="button" id="quiz-copy">{q.copy}</button>
+          </div>
+          <p class="small"><a href={staticPath(locale, 'contacts')}>{dict.nav.contacts} →</a></p>
+        </div>
+        <button class="btn btn--ghost" type="button" id="quiz-restart">{q.restart}</button>
+      </section>
+    </div>
+  </section>
+
+  <script type="application/json" id="quiz-data" set:html={json} />
+</Base>
+
+<script>
+  import { initQuiz } from '../scripts/quiz';
+  initQuiz();
+</script>
+
+<style>
+  fieldset {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem 1.5rem;
+    margin: 0 0 1.25rem;
+  }
+
+  legend {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 0.5rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--navy-900);
+  }
+
+  legend .num {
+    margin: 0;
+    flex: none;
+  }
+
+  .options {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    margin-top: 0.5rem;
+  }
+
+  .options label {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .options label:has(input:checked) {
+    border-color: var(--gold-500);
+    background: var(--gold-100);
+  }
+
+  .options input {
+    accent-color: var(--navy-800);
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .error {
+    color: #a3281f;
+    font-weight: 600;
+  }
+
+  .result {
+    margin-top: 1rem;
+  }
+
+  .result :global(.route-card) {
+    border-left: 4px solid var(--gold-500);
+  }
+
+  .next {
+    margin-block: 2rem 1.5rem;
+    background: var(--navy-50);
+  }
+</style>

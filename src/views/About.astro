@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import LawyerSection from '../components/LawyerSection.astro';
+import { site } from '../config/site';
+import { staticPath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+import type { Alternate } from '../lib/registry';
+import { breadcrumbs, lawyerId, webPage } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  alternates: Alternate[];
+}
+const { locale, path, alternates } = Astro.props;
+const dict = t(locale);
+const p = dict.about;
+const crumbs = [
+  { name: dict.common.home, path: staticPath(locale, 'home') },
+  { name: p.h1, path },
+];
+const page = { ...webPage(path, p.title, p.description, locale, 'ProfilePage'), mainEntity: { '@id': lawyerId } };
+---
+
+<Base
+  locale={locale}
+  title={p.title}
+  description={p.description}
+  path={path}
+  alternates={alternates}
+  jsonLd={[page, breadcrumbs(crumbs)]}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>{p.h1}</h1>
+      <p class="lead">{p.lead}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <LawyerSection locale={locale} full />
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <h2>{p.teamTitle}</h2>
+      <div class="card narrow">
+        <h3>{p.consultantTitle}</h3>
+        <p>{p.consultantText}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{p.valuesTitle}</h2>
+      <div class="grid grid--4">
+        {
+          p.values.map((v) => (
+            <div class="card">
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap narrow">
+      <h2>{p.officeTitle}</h2>
+      <p>{p.officeText}</p>
+      {site.address.street && <p><strong>{site.address.street}, {site.address.postalCode} {site.address.city}</strong></p>}
+      <a class="btn btn--ghost" href={staticPath(locale, 'contacts')}>{dict.cta.contact}</a>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} />
+</Base>

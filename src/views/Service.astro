@@ -1,0 +1,144 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Steps from '../components/Steps.astro';
+import EuBox from '../components/EuBox.astro';
+import Faq from '../components/Faq.astro';
+import AuthorBox from '../components/AuthorBox.astro';
+import ContactButtons from '../components/ContactButtons.astro';
+import CtaBand from '../components/CtaBand.astro';
+import LawyerBadge from '../components/LawyerBadge.astro';
+import { prices } from '../config/site';
+import { staticPath, servicePath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+import { getServices, type Alternate } from '../lib/registry';
+import { formatPrice } from '../lib/contact';
+import { breadcrumbs, faqPage, service, webPage } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  alternates: Alternate[];
+  entry: CollectionEntry<'services'>;
+}
+const { locale, path, alternates, entry } = Astro.props;
+const d = entry.data;
+const dict = t(locale);
+const { Content } = await render(entry);
+const price = formatPrice(locale, d.key, dict.common.priceFrom, dict.common.priceOnRequest);
+const others = (await getServices(locale)).filter((s) => s.data.key !== d.key);
+const crumbs = [
+  { name: dict.common.home, path: staticPath(locale, 'home') },
+  { name: dict.nav.services, path: staticPath(locale, 'services') },
+  { name: d.title, path },
+];
+const message = `${dict.common.interestedIn}: ${d.title}`;
+---
+
+<Base
+  locale={locale}
+  title={d.seoTitle}
+  description={d.description}
+  path={path}
+  alternates={alternates}
+  jsonLd={[
+    webPage(path, d.seoTitle, d.description, locale),
+    service(path, d.title, d.description, prices[d.key] ?? null),
+    breadcrumbs(crumbs),
+    faqPage(d.faq),
+  ]}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>{d.title}</h1>
+      <p class="lead">{d.lead}</p>
+      <ul class="facts">
+        <li><span>{dict.common.duration}</span><strong>{d.duration}</strong></li>
+        <li><span>{dict.common.validity}</span><strong>{d.validity}</strong></li>
+        <li><span>{dict.common.ourPrice}</span><strong>{price}</strong></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="wrap section layout-aside">
+    <article>
+      <div class="prose">
+        <Content />
+      </div>
+      <Steps title={dict.common.stepsTitle} steps={d.steps} />
+      <EuBox title={dict.common.euTitle} points={d.eu} />
+      <Faq title={dict.common.faqTitle} items={d.faq} />
+      <AuthorBox locale={locale} updated={d.updated} />
+    </article>
+    <aside class="aside-sticky">
+      <div class="aside-lawyer">
+        <LawyerBadge locale={locale} label={dict.lawyer.asideTitle} />
+      </div>
+      <div class="card">
+        <p class="muted small">{dict.common.ourPrice}</p>
+        <p class="price">{price}</p>
+        <p class="small muted">{dict.common.stateFees}</p>
+        <ContactButtons locale={locale} message={message} subject={d.title} />
+        <p class="small"><a href={staticPath(locale, 'quiz')}>{dict.cta.quiz} →</a></p>
+      </div>
+      <nav class="card related" aria-label={dict.common.related}>
+        <p class="head">{dict.common.related}</p>
+        <ul>
+          {
+            others.map((s) => (
+              <li>
+                <a href={servicePath(locale, s.data.url)}>{s.data.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </aside>
+  </div>
+
+  <CtaBand locale={locale} />
+</Base>
+
+<style>
+  .price {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    color: var(--navy-900);
+    margin-bottom: 0.5rem;
+  }
+
+  .card :global(.btn-row) {
+    flex-direction: column;
+    margin-bottom: 1rem;
+  }
+
+  .related {
+    margin-top: 1.25rem;
+  }
+
+  .aside-lawyer {
+    margin-bottom: 1.25rem;
+  }
+
+  .aside-lawyer :global(.badge) {
+    border-radius: var(--radius);
+    width: 100%;
+  }
+
+  .head {
+    font-weight: 600;
+    color: var(--navy-900);
+  }
+
+  .related ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .related li {
+    margin-bottom: 0.5rem;
+  }
+</style>

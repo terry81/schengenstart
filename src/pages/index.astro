@@ -1,0 +1,135 @@
+---
+import '../styles/global.css';
+import LogoMark from '../components/LogoMark.astro';
+import { site } from '../config/site';
+import { locales, localeMeta, localePath } from '../i18n/locales';
+import { t } from '../i18n';
+import { abs, graph, organization, webPage } from '../lib/seo';
+
+const title = 'SchengenStart — EU residence through Bulgaria · ВНЖ в ЕС через Болгарию';
+const description = t('en').meta.homeDescription;
+const ld = graph([
+  organization('en', t('en').footer.about),
+  { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name, inLanguage: locales.map((l) => localeMeta[l].hreflang) },
+  webPage('/', title, description, 'en'),
+]);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs('/')} />
+    {locales.map((l) => <link rel="alternate" hreflang={localeMeta[l].hreflang} href={abs(localePath(l))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs('/')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs('/')} />
+    <meta property="og:image" content={abs('/og.png')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f2a4a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="application/ld+json" set:html={ld} />
+  </head>
+  <body>
+    <main class="picker">
+      <LogoMark size={64} />
+      <h1>Schengen<span>Start</span></h1>
+      <div class="choices">
+        {
+          locales.map((l) => (
+            <a class="choice" href={localePath(l)} hreflang={localeMeta[l].hreflang} lang={localeMeta[l].hreflang} data-lang={l}>
+              <strong>{localeMeta[l].name}</strong>
+              <span>{t(l).meta.tagline}</span>
+              <small>{t(l).home.lead}</small>
+            </a>
+          ))
+        }
+      </div>
+    </main>
+    <script>
+      import { locales } from '../i18n/locales';
+
+      try {
+        const saved = localStorage.getItem('lang');
+        const match = locales.find((l) => l === saved);
+        if (match) location.replace(`/${match}/`);
+      } catch {}
+
+      document.querySelectorAll<HTMLAnchorElement>('a[data-lang]').forEach((a) => {
+        a.addEventListener('click', () => {
+          try {
+            localStorage.setItem('lang', a.dataset.lang ?? '');
+          } catch {}
+        });
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .picker {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem 1.25rem;
+    background:
+      radial-gradient(circle at 80% 10%, rgb(201 146 46 / 14%), transparent 45%),
+      linear-gradient(180deg, var(--navy-50), var(--white));
+    text-align: center;
+  }
+
+  h1 span {
+    color: var(--gold-600);
+  }
+
+  .choices {
+    display: grid;
+    gap: 1rem;
+    width: min(100%, 820px);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+
+  .choice {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  .choice:hover {
+    border-color: var(--gold-500);
+    color: var(--ink);
+  }
+
+  .choice strong {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    color: var(--navy-900);
+  }
+
+  .choice span {
+    font-weight: 600;
+    color: var(--gold-600);
+  }
+
+  .choice small {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+</style>

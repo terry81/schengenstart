@@ -1,0 +1,45 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Home from '../views/Home.astro';
+import ServicesIndex from '../views/ServicesIndex.astro';
+import GuidesIndex from '../views/GuidesIndex.astro';
+import Service from '../views/Service.astro';
+import Guide from '../views/Guide.astro';
+import Prices from '../views/Prices.astro';
+import Quiz from '../views/Quiz.astro';
+import About from '../views/About.astro';
+import Contacts from '../views/Contacts.astro';
+import Privacy from '../views/Privacy.astro';
+import { allPages, alternatesFor, type PageEntry, type Alternate } from '../lib/registry';
+
+export const getStaticPaths = (async () => {
+  const pages = await allPages();
+  return pages.map((page) => ({
+    params: { path: page.path.replace(/^\/|\/$/g, '') },
+    props: { page, alternates: alternatesFor(pages, page) },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: PageEntry;
+  alternates: Alternate[];
+}
+
+const { page, alternates } = Astro.props;
+const common = { locale: page.locale, path: page.path, alternates };
+const views = {
+  home: Home,
+  services: ServicesIndex,
+  guides: GuidesIndex,
+  prices: Prices,
+  quiz: Quiz,
+  about: About,
+  contacts: Contacts,
+  privacy: Privacy,
+};
+const StaticView = page.kind === 'static' ? views[page.key] : null;
+---
+
+{StaticView && <StaticView {...common} />}
+{page.kind === 'service' && <Service {...common} entry={page.entry} />}
+{page.kind === 'guide' && <Guide {...common} entry={page.entry} />}

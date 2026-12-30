@@ -1,0 +1,43 @@
+---
+import LawyerAvatar from './LawyerAvatar.astro';
+import { site } from '../config/site';
+import { t } from '../i18n';
+import { formatDate, staticPath, type Locale } from '../i18n/locales';
+
+interface Props {
+  locale: Locale;
+  updated: Date;
+}
+const { locale, updated } = Astro.props;
+const dict = t(locale);
+---
+
+<div class="author">
+  <LawyerAvatar locale={locale} size="sm" />
+  <div>
+    <p>
+      {dict.lawyer.reviewed}:
+      <a href={staticPath(locale, 'about')}><strong>{site.lawyer.name[locale]}</strong></a>, {dict.lawyer.short}
+      {site.lawyer.barNumber && <>, {dict.common.barNumber} {site.lawyer.barNumber}</>}
+    </p>
+    <p class="muted">
+      {dict.common.updated}: <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(locale, updated)}</time>
+    </p>
+  </div>
+</div>
+
+<style>
+  .author {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+
+  .author p {
+    margin: 0 0 0.2rem;
+  }
+</style>

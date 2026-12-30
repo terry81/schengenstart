@@ -1,0 +1,240 @@
+---
+import LogoMark from './LogoMark.astro';
+import { locales, localeMeta, staticPath, localePath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+import { findGuide } from '../lib/registry';
+import { guidePath } from '../i18n/locales';
+import type { Alternate } from '../lib/registry';
+
+interface Props {
+  locale: Locale;
+  alternates: Alternate[];
+}
+
+const { locale, alternates } = Astro.props;
+const dict = t(locale);
+const eu = await findGuide(locale, 'eu-routes');
+
+const links = [
+  ...(eu ? [{ href: guidePath(locale, eu.data.url, eu.data.standalone), label: dict.nav.euRoutes }] : []),
+  { href: staticPath(locale, 'services'), label: dict.nav.services },
+  { href: staticPath(locale, 'prices'), label: dict.nav.prices },
+  { href: staticPath(locale, 'guides'), label: dict.nav.guides },
+  { href: staticPath(locale, 'about'), label: dict.nav.about },
+  { href: staticPath(locale, 'contacts'), label: dict.nav.contacts },
+];
+
+const current = Astro.url.pathname;
+const langs = locales.map((l) => ({
+  locale: l,
+  href: alternates.find((a) => a.locale === l)?.path ?? localePath(l),
+  active: l === locale,
+}));
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={staticPath(locale, 'home')} aria-label="SchengenStart">
+      <LogoMark />
+      <span class="brand-name">Schengen<b>Start</b></span>
+    </a>
+    <input type="checkbox" id="nav-open" class="nav-check visually-hidden" />
+    <label for="nav-open" class="nav-button">{dict.nav.menu}</label>
+    <nav class="nav" aria-label={dict.nav.menu}>
+        <ul class="nav-list">
+          {
+            links.map((l) => (
+              <li>
+                <a href={l.href} aria-current={current.startsWith(l.href) ? 'page' : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="nav-extra">
+          <ul class="langs" aria-label={dict.nav.language}>
+            {
+              langs.map((l) => (
+                <li>
+                  <a
+                    href={l.href}
+                    hreflang={localeMeta[l.locale].hreflang}
+                    lang={localeMeta[l.locale].hreflang}
+                    data-lang={l.locale}
+                    aria-current={l.active ? 'true' : undefined}
+                    title={localeMeta[l.locale].name}
+                  >
+                    {localeMeta[l.locale].short}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="btn btn--primary btn--sm" href={staticPath(locale, 'quiz')}>{dict.cta.quizShort}</a>
+        </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a[data-lang]').forEach((a) => {
+    a.addEventListener('click', () => {
+      try {
+        localStorage.setItem('lang', a.dataset.lang ?? '');
+      } catch {}
+    });
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 94%);
+    backdrop-filter: saturate(1.4) blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 68px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--navy-900);
+  }
+
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-name b {
+    color: var(--gold-600);
+  }
+
+  .nav-button {
+    cursor: pointer;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .nav-check:focus-visible + .nav-button {
+    outline: 2px solid var(--gold-500);
+    outline-offset: 2px;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 68px;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 1.25rem 1.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .nav-check:checked ~ .nav {
+    display: block;
+  }
+
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-list a {
+    display: block;
+    padding: 0.6rem 0;
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--navy-900);
+  }
+
+  .nav-list a[aria-current='page'] {
+    color: var(--gold-600);
+  }
+
+  .nav-extra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .langs {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .langs a {
+    display: block;
+    padding: 0.3rem 0.55rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .langs a[aria-current='true'] {
+    background: var(--navy-100);
+    color: var(--navy-900);
+  }
+
+  .btn--sm {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 1040px) {
+    .nav-button {
+      display: none;
+    }
+
+    .nav,
+    .nav-check:checked ~ .nav {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .nav-list a {
+      padding: 0;
+      font-size: 0.98rem;
+    }
+
+    .nav-extra {
+      margin: 0;
+    }
+  }
+</style>

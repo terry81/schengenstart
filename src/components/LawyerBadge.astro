@@ -1,0 +1,72 @@
+---
+import LawyerAvatar from './LawyerAvatar.astro';
+import { site } from '../config/site';
+import { staticPath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+import { experienceYears } from '../lib/lawyer';
+
+interface Props {
+  locale: Locale;
+  label?: string;
+}
+const { locale, label } = Astro.props;
+const dict = t(locale);
+const years = experienceYears();
+---
+
+<a class="badge" href={staticPath(locale, 'about')}>
+  <LawyerAvatar locale={locale} size="md" />
+  <span class="text">
+    <span class="label">{label ?? dict.lawyer.badge}</span>
+    <strong>{site.lawyer.name[locale]}</strong>
+    <span class="sub">
+      {dict.lawyer.short}
+      {years && <> · {years}+ {dict.lawyer.years}</>}
+    </span>
+  </span>
+</a>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem 1.2rem 0.7rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  .badge:hover {
+    color: var(--ink);
+    border-color: var(--gold-500);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+
+  .label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gold-600);
+  }
+
+  strong {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--navy-900);
+  }
+
+  .sub {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+</style>

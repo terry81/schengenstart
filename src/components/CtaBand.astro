@@ -1,0 +1,45 @@
+---
+import ContactButtons from './ContactButtons.astro';
+import { staticPath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+---
+
+<section class="section section--dark">
+  <div class="wrap cta">
+    <div>
+      <h2>{dict.common.ctaTitle}</h2>
+      <p>{dict.common.ctaText}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn--primary" href={staticPath(locale, 'quiz')}>{dict.cta.quiz}</a>
+      <ContactButtons locale={locale} dark ghost />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  @media (min-width: 900px) {
+    .cta {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+</style>

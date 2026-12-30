@@ -1,0 +1,96 @@
+---
+import LawyerAvatar from './LawyerAvatar.astro';
+import { site } from '../config/site';
+import { staticPath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+import { experienceYears } from '../lib/lawyer';
+
+interface Props {
+  locale: Locale;
+  full?: boolean;
+}
+const { locale, full = false } = Astro.props;
+const dict = t(locale);
+const l = dict.lawyer;
+const years = experienceYears();
+const bio = full ? l.bio : l.bio.slice(0, 2);
+---
+
+<div class="lawyer">
+  <div class="profile card">
+    <LawyerAvatar locale={locale} size="lg" />
+    <p class="name">{site.lawyer.name[locale]}</p>
+    <p class="title">{l.title}</p>
+    {years && <p class="years"><strong>{years}+</strong> {l.years}</p>}
+    {
+      site.lawyer.barNumber && (
+        <p class="small muted">
+          {dict.common.barNumber} {site.lawyer.barNumber}
+        </p>
+      )
+    }
+    {
+      full && (
+        <p class="small">
+          <a href={site.bar.url} target="_blank" rel="noopener">
+            {l.verify} →
+          </a>
+        </p>
+      )
+    }
+  </div>
+  <div>
+    <span class="eyebrow">{l.eyebrow}</span>
+    <h2>{l.sectionTitle}</h2>
+    {bio.map((p) => <p>{p}</p>)}
+    <ul class="checklist">
+      {l.credentials.map((c) => <li>{c}</li>)}
+    </ul>
+    {!full && <a class="btn btn--ghost" href={staticPath(locale, 'about')}>{l.more}</a>}
+  </div>
+</div>
+
+<style>
+  .lawyer {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .lawyer {
+      grid-template-columns: 320px 1fr;
+    }
+  }
+
+  .profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .name {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    color: var(--navy-900);
+    margin: 1.1rem 0 0.2rem;
+  }
+
+  .title {
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .years {
+    color: var(--muted);
+  }
+
+  .years strong {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    color: var(--gold-600);
+  }
+</style>

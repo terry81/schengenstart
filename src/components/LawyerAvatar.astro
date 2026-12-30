@@ -1,0 +1,62 @@
+---
+import { site } from '../config/site';
+import type { Locale } from '../i18n/locales';
+
+const sizes = { sm: 52, md: 56, lg: 168 } as const;
+
+interface Props {
+  locale: Locale;
+  size?: keyof typeof sizes;
+}
+const { locale, size = 'md' } = Astro.props;
+const px = sizes[size];
+const name = site.lawyer.name[locale];
+const initials = name
+  .split(/\s+/)
+  .map((w) => w[0])
+  .join('')
+  .slice(0, 2);
+---
+
+{
+  site.lawyer.photo ? (
+    <img class={`avatar avatar--${size}`} src={site.lawyer.photo} alt={name} width={px} height={px} />
+  ) : (
+    <span class={`avatar avatar--initials avatar--${size}`} aria-hidden="true">
+      {initials}
+    </span>
+  )
+}
+
+<style>
+  .avatar {
+    width: var(--s);
+    height: var(--s);
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--gold-500);
+  }
+
+  .avatar--sm {
+    --s: 52px;
+  }
+
+  .avatar--md {
+    --s: 56px;
+  }
+
+  .avatar--lg {
+    --s: 168px;
+  }
+
+  .avatar--initials {
+    display: inline-grid;
+    place-items: center;
+    background: var(--navy-800);
+    color: var(--white);
+    font-family: var(--font-serif);
+    font-size: calc(var(--s) * 0.38);
+    letter-spacing: 0.02em;
+  }
+</style>

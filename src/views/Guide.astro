@@ -1,0 +1,112 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+import AuthorBox from '../components/AuthorBox.astro';
+import CtaBand from '../components/CtaBand.astro';
+import LawyerBadge from '../components/LawyerBadge.astro';
+import { staticPath, servicePath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+import { getServices, type Alternate } from '../lib/registry';
+import { article, breadcrumbs, faqPage } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  alternates: Alternate[];
+  entry: CollectionEntry<'guides'>;
+}
+const { locale, path, alternates, entry } = Astro.props;
+const d = entry.data;
+const dict = t(locale);
+const { Content } = await render(entry);
+const services = await getServices(locale);
+const crumbs = [
+  { name: dict.common.home, path: staticPath(locale, 'home') },
+  ...(d.standalone ? [] : [{ name: dict.nav.guides, path: staticPath(locale, 'guides') }]),
+  { name: d.title, path },
+];
+---
+
+<Base
+  locale={locale}
+  title={d.seoTitle}
+  description={d.description}
+  path={path}
+  alternates={alternates}
+  ogType="article"
+  jsonLd={[article(path, d.title, d.description, locale, d.updated), breadcrumbs(crumbs), faqPage(d.faq)]}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>{d.title}</h1>
+      <p class="lead">{d.lead}</p>
+    </div>
+  </header>
+
+  <div class="wrap section layout-aside">
+    <article>
+      <div class="prose">
+        <Content />
+      </div>
+      <Faq title={dict.common.faqTitle} items={d.faq} />
+      <AuthorBox locale={locale} updated={d.updated} />
+    </article>
+    <aside class="aside-sticky">
+      <div class="aside-lawyer">
+        <LawyerBadge locale={locale} label={dict.lawyer.reviewed} />
+      </div>
+      <div class="card">
+        <p class="head">{dict.common.ctaTitle}</p>
+        <p class="small muted">{dict.common.ctaText}</p>
+        <a class="btn btn--primary" href={staticPath(locale, 'quiz')}>{dict.cta.quizShort}</a>
+      </div>
+      <nav class="card related" aria-label={dict.nav.services}>
+        <p class="head">{dict.nav.services}</p>
+        <ul>
+          {
+            services.map((s) => (
+              <li>
+                <a href={servicePath(locale, s.data.url)}>{s.data.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </aside>
+  </div>
+
+  <CtaBand locale={locale} />
+</Base>
+
+<style>
+  .head {
+    font-weight: 600;
+    color: var(--navy-900);
+  }
+
+  .related {
+    margin-top: 1.25rem;
+  }
+
+  .aside-lawyer {
+    margin-bottom: 1.25rem;
+  }
+
+  .aside-lawyer :global(.badge) {
+    border-radius: var(--radius);
+    width: 100%;
+  }
+
+  .related ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .related li {
+    margin-bottom: 0.5rem;
+  }
+</style>

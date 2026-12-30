@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+import { localeMeta, xDefaultLocale, staticPath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+import { abs, graph, lawyer, organization } from '../lib/seo';
+import type { Alternate } from '../lib/registry';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: string;
+  alternates: Alternate[];
+  xDefault?: string;
+  jsonLd?: (Record<string, unknown> | null)[];
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const { locale, title, description, path, alternates, xDefault, jsonLd = [], ogType = 'website', noindex = false } =
+  Astro.props;
+const dict = t(locale);
+const canonical = abs(path);
+const xDefaultPath = xDefault ?? alternates.find((a) => a.locale === xDefaultLocale)?.path;
+const ogImage = abs('/og.png');
+const ld = graph([
+  organization(locale, dict.footer.about),
+  lawyer(dict.lawyer.title, staticPath(locale, 'about'), dict.lawyer.knowsAbout),
+  ...jsonLd,
+]);
+---
+
+<!doctype html>
+<html lang={localeMeta[locale].hreflang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+    {
+      !noindex &&
+        alternates.map((a) => <link rel="alternate" hreflang={localeMeta[a.locale].hreflang} href={abs(a.path)} />)
+    }
+    {!noindex && xDefaultPath && <link rel="alternate" hreflang="x-default" href={abs(xDefaultPath)} />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={localeMeta[locale].og} />
+    {
+      alternates
+        .filter((a) => a.locale !== locale)
+        .map((a) => <meta property="og:locale:alternate" content={localeMeta[a.locale].og} />)
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f2a4a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={ld} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{dict.nav.skip}</a>
+    <Header locale={locale} alternates={alternates} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

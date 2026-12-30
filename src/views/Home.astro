@@ -1,0 +1,245 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import LawyerBadge from '../components/LawyerBadge.astro';
+import LawyerSection from '../components/LawyerSection.astro';
+import { staticPath, guidePath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+import { getServices, findGuide, type Alternate } from '../lib/registry';
+import { faqPage, webPage } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  alternates: Alternate[];
+}
+const { locale, path, alternates } = Astro.props;
+const dict = t(locale);
+const h = dict.home;
+const services = await getServices(locale);
+const eu = await findGuide(locale, 'eu-routes');
+const euHref = eu ? guidePath(locale, eu.data.url, eu.data.standalone) : staticPath(locale, 'services');
+---
+
+<Base
+  locale={locale}
+  title={dict.meta.homeTitle}
+  description={dict.meta.homeDescription}
+  path={path}
+  alternates={alternates}
+  xDefault="/"
+  jsonLd={[webPage(path, dict.meta.homeTitle, dict.meta.homeDescription, locale), faqPage(h.faq)]}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">{h.eyebrow}</span>
+        <h1>{h.h1}</h1>
+        <p class="lead">{h.lead}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={staticPath(locale, 'quiz')}>{dict.cta.quiz}</a>
+          <a class="btn btn--ghost" href={staticPath(locale, 'contacts')}>{dict.cta.consult}</a>
+        </div>
+        <div class="hero-lawyer">
+          <LawyerBadge locale={locale} />
+        </div>
+        <ul class="checklist hero-points">
+          {h.points.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+      <a class="route card" href={euHref}>
+        <p class="route-title">{h.timelineTitle}</p>
+        <ol>
+          {
+            h.timeline.map((s, i) => (
+              <li class={i === h.timeline.length - 1 ? 'last' : ''}>
+                <strong>{s.title}</strong>
+                <span>{s.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <span class="more">{dict.nav.euRoutes} →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <LawyerSection locale={locale} />
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <h2>{h.whyTitle}</h2>
+      <div class="grid grid--3">
+        {
+          h.why.map((w) => (
+            <div class="card">
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{h.servicesTitle}</h2>
+      <p class="lead">{h.servicesLead}</p>
+      <div class="grid grid--3">
+        {services.map((s) => <ServiceCard locale={locale} entry={s} />)}
+      </div>
+      <p class="all"><a href={staticPath(locale, 'services')}>{dict.common.allServices} →</a></p>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <h2>{h.howTitle}</h2>
+      <div class="grid grid--4">
+        {
+          h.how.map((s, i) => (
+            <div class="card">
+              <span class="num">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{h.trustTitle}</h2>
+      <div class="grid grid--4">
+        {
+          h.trust.map((s) => (
+            <div>
+              <h3>{s.title}</h3>
+              <p class="muted">{s.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="narrow">
+        <Faq title={dict.common.faqTitle} items={h.faq} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} />
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+    background:
+      radial-gradient(circle at 85% 10%, rgb(201 146 46 / 12%), transparent 45%),
+      linear-gradient(180deg, var(--navy-50), var(--white));
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1.25fr 1fr;
+    }
+  }
+
+  .hero-lawyer {
+    margin-top: 1.75rem;
+  }
+
+  .hero-points {
+    margin-top: 1.5rem;
+    color: var(--muted);
+  }
+
+  .route {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow);
+    padding: 1.75rem;
+  }
+
+  .route:hover {
+    color: inherit;
+    border-color: var(--gold-500);
+  }
+
+  .route-title {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--navy-900);
+    margin-bottom: 1rem;
+  }
+
+  .route ol {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+
+  .route li {
+    position: relative;
+    padding: 0 0 1rem 2rem;
+    border-left: 2px dashed var(--navy-100);
+    margin-left: 0.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .route li::before {
+    content: '';
+    position: absolute;
+    left: -0.5rem;
+    top: 0.25rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--navy-700);
+  }
+
+  .route li.last {
+    border-left-color: transparent;
+    padding-bottom: 0;
+  }
+
+  .route li.last::before {
+    background: var(--gold-500);
+    border-color: var(--gold-500);
+  }
+
+  .route strong {
+    color: var(--navy-900);
+  }
+
+  .route span {
+    font-size: 0.93rem;
+    color: var(--muted);
+  }
+
+  .route .more {
+    font-weight: 600;
+    color: var(--navy-700);
+  }
+
+  .all {
+    margin-top: 1.5rem;
+    font-weight: 600;
+  }
+</style>

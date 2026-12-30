@@ -1,0 +1,119 @@
+---
+import LogoMark from './LogoMark.astro';
+import { site } from '../config/site';
+import { staticPath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+import { getServices } from '../lib/registry';
+import { servicePath } from '../i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const services = await getServices(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <p class="brand"><LogoMark size={30} /> SchengenStart</p>
+      <p>{dict.footer.about}</p>
+      {site.address.street && <p>{site.address.street}, {site.address.postalCode} {site.address.city}</p>}
+      {site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
+      {site.phone && <p><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a></p>}
+    </div>
+    <nav aria-label={dict.nav.services}>
+      <p class="head">{dict.nav.services}</p>
+      <ul>
+        {
+          services.map((s) => (
+            <li>
+              <a href={servicePath(locale, s.data.url)}>{s.data.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <nav aria-label="SchengenStart">
+      <p class="head">SchengenStart</p>
+      <ul>
+        <li><a href={staticPath(locale, 'prices')}>{dict.nav.prices}</a></li>
+        <li><a href={staticPath(locale, 'quiz')}>{dict.cta.quizShort}</a></li>
+        <li><a href={staticPath(locale, 'guides')}>{dict.nav.guides}</a></li>
+        <li><a href={staticPath(locale, 'about')}>{dict.nav.about}</a></li>
+        <li><a href={staticPath(locale, 'contacts')}>{dict.nav.contacts}</a></li>
+        <li><a href={staticPath(locale, 'privacy')}>{dict.privacy.h1}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap legal">
+    {site.lawEntity && <p>{dict.footer.lawEntity}: {site.lawEntity}</p>}
+    {site.serviceEntity && <p>{dict.footer.serviceEntity}: {site.serviceEntity}</p>}
+    <p>{dict.footer.disclaimer}</p>
+    <p>{dict.footer.independent}</p>
+    <p>© {year} SchengenStart. {dict.footer.rights}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--navy-900);
+    color: #c3cfdd;
+    padding-top: 3.5rem;
+    font-size: 0.95rem;
+  }
+
+  .site-footer a {
+    color: #e6edf5;
+    text-decoration: none;
+  }
+
+  .site-footer a:hover {
+    color: var(--gold-500);
+  }
+
+  .cols {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--white);
+  }
+
+  .head {
+    color: var(--white);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    margin-bottom: 0.45rem;
+  }
+
+  .legal {
+    margin-top: 2.5rem;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid rgb(255 255 255 / 12%);
+    font-size: 0.85rem;
+    color: #93a3b8;
+  }
+
+  .legal p {
+    margin-bottom: 0.4rem;
+  }
+</style>

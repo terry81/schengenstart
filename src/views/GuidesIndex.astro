@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { staticPath, guidePath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+import { getGuides, type Alternate } from '../lib/registry';
+import { breadcrumbs, webPage } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  alternates: Alternate[];
+}
+const { locale, path, alternates } = Astro.props;
+const dict = t(locale);
+const p = dict.guidesPage;
+const guides = await getGuides(locale);
+const crumbs = [
+  { name: dict.common.home, path: staticPath(locale, 'home') },
+  { name: dict.nav.guides, path },
+];
+---
+
+<Base
+  locale={locale}
+  title={p.title}
+  description={p.description}
+  path={path}
+  alternates={alternates}
+  jsonLd={[webPage(path, p.title, p.description, locale, 'CollectionPage'), breadcrumbs(crumbs)]}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>{p.h1}</h1>
+      <p class="lead">{p.lead}</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap grid grid--2">
+      {
+        guides.map((g) => (
+          <a class="card card--link" href={guidePath(locale, g.data.url, g.data.standalone)}>
+            <h2 class="guide-title">{g.data.title}</h2>
+            <p>{g.data.lead}</p>
+            <span class="more">{dict.common.readMore} →</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+  <CtaBand locale={locale} />
+</Base>
+
+<style>
+  .guide-title {
+    font-size: 1.35rem;
+  }
+</style>

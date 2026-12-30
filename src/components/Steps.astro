@@ -1,0 +1,73 @@
+---
+interface Props {
+  title: string;
+  steps: { title: string; text: string }[];
+}
+const { title, steps } = Astro.props;
+---
+
+<section class="steps-block">
+  <h2>{title}</h2>
+  <ol class="steps">
+    {
+      steps.map((s) => (
+        <li>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .steps-block {
+    margin-top: 2.5rem;
+  }
+
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 0;
+    padding: 0;
+  }
+
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 1.5rem 3.5rem;
+    border-left: 2px solid var(--navy-100);
+    margin-left: 1.1rem;
+  }
+
+  .steps li:last-child {
+    border-left-color: transparent;
+    padding-bottom: 0;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: -1.15rem;
+    top: -0.2rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--navy-800);
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  .steps h3 {
+    margin-bottom: 0.25rem;
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+  }
+
+  .steps p {
+    margin: 0;
+    color: var(--muted);
+  }
+</style>

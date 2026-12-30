@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { prices } from '../config/site';
+import { staticPath, servicePath, type Locale } from '../i18n/locales';
+import { t } from '../i18n';
+import { getServices, type Alternate } from '../lib/registry';
+import { formatPrice } from '../lib/contact';
+import { breadcrumbs, webPage } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  alternates: Alternate[];
+}
+const { locale, path, alternates } = Astro.props;
+const dict = t(locale);
+const p = dict.pricesPage;
+const services = await getServices(locale);
+const links = Object.fromEntries(services.map((s) => [s.data.key, servicePath(locale, s.data.url)]));
+const rows = Object.keys(prices).map((key) => ({
+  key,
+  label: p.rows[key] ?? key,
+  href: links[key],
+  price: formatPrice(locale, key, dict.common.priceFrom, dict.common.priceOnRequest),
+}));
+const crumbs = [
+  { name: dict.common.home, path: staticPath(locale, 'home') },
+  { name: p.h1, path },
+];
+---
+
+<Base
+  locale={locale}
+  title={p.title}
+  description={p.description}
+  path={path}
+  alternates={alternates}
+  jsonLd={[webPage(path, p.title, p.description, locale), breadcrumbs(crumbs)]}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>{p.h1}</h1>
+      <p class="lead">{p.lead}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap narrow prose">
+      <table>
+        <thead>
+          <tr><th scope="col">{p.service}</th><th scope="col">{p.price}</th></tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((r) => (
+              <tr>
+                <td>{r.href ? <a href={r.href}>{r.label}</a> : r.label}</td>
+                <td class="nowrap">{r.price}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <ul>
+        {p.notes.map((n) => <li>{n}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <h2>{p.packagesTitle}</h2>
+      <div class="grid grid--4">
+        {
+          p.packages.map((x) => (
+            <div class="card">
+              <h3>{x.title}</h3>
+              <p>{x.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} />
+</Base>
+
+<style>
+  .nowrap {
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  table {
+    display: table;
+  }
+</style>

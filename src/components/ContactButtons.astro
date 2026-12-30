@@ -1,0 +1,38 @@
+---
+import { site } from '../config/site';
+import { channels } from '../lib/contact';
+import { t } from '../i18n';
+import type { Locale } from '../i18n/locales';
+
+interface Props {
+  locale: Locale;
+  message?: string;
+  subject?: string;
+  dark?: boolean;
+  ghost?: boolean;
+}
+
+const { locale, message = '', subject = '', dark = false, ghost = false } = Astro.props;
+const dict = t(locale);
+const list = channels(message, subject);
+---
+
+{
+  list.length ? (
+    <div class="btn-row">
+      {list.map((c, i) => (
+        <a
+          class={`btn ${i === 0 && !ghost ? 'btn--primary' : 'btn--ghost'}`}
+          href={c.href}
+          data-channel={c.kind}
+          rel={c.href.startsWith('http') ? 'noopener' : undefined}
+          target={c.href.startsWith('http') ? '_blank' : undefined}
+        >
+          {c.kind === 'email' ? site.email : dict.cta[c.kind]}
+        </a>
+      ))}
+    </div>
+  ) : (
+    <p class={dark ? '' : 'muted'}>{dict.cta.noChannels}</p>
+  )
+}

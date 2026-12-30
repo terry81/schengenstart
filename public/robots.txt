@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://schengenstart.com/sitemap-index.xml

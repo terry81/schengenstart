@@ -64,6 +64,14 @@ The same build runs on Cloudflare Pages with no code changes. `public/_headers` 
 6. Redirect `www` to the bare domain: Rules → Redirect Rules → template "Redirect from WWW to root".
 7. Optional: Pages project → Metrics → enable Web Analytics (cookie-free; the CSP already allows it).
 
+### Cloudflare Workers (if the project was created as a Worker)
+
+If Cloudflare created a Worker instead of a Pages project, it deploys with `npx wrangler deploy`, which reads `wrangler.jsonc` and uploads `dist` as static assets.
+
+- Settings → Build → Build command: `npm run build`; Deploy command: `npx wrangler deploy`.
+- The Worker name in the dashboard must match `"name"` in `wrangler.jsonc` (`schengenstart`).
+- The site appears at `schengenstart.<your-subdomain>.workers.dev`; `public/_headers` applies there too.
+
 ## Choosing between GitHub Pages and Cloudflare
 
 Deploy to both first, before pointing the real domain anywhere:

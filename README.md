@@ -1,6 +1,6 @@
 # SchengenStart — schengenstart.com
 
-Static, multilingual (RU primary, EN) SEO site built with Astro and deployed to GitHub Pages.
+Static, multilingual (RU primary, EN) SEO site built with Astro and deployed to Cloudflare.
 
 ## Run locally
 
@@ -37,54 +37,24 @@ Empty values are simply hidden — nothing breaks.
 - To add a service or guide: copy an existing file, change `key`, `url`, texts and `updated`.
 - To add a language (uk, bg): add it to `locales` and `localeMeta` in `src/i18n/locales.ts`, add slugs to `staticSlugs`, create `src/i18n/<lang>.ts` and the content folders, and add the dictionary in `src/i18n/index.ts`.
 
-## Deploy to GitHub Pages
+## Deployment (Cloudflare Workers)
 
-1. Create a GitHub repository and push this folder to the `main` branch.
-2. Repository → Settings → Pages → Source: **GitHub Actions**.
-3. The workflow `.github/workflows/deploy.yml` builds and deploys on every push to `main`.
-4. Settings → Pages → Custom domain: `schengenstart.com` (`public/CNAME` is already included), then enable **Enforce HTTPS** once the certificate is issued.
-5. DNS at your domain registrar:
-   - `A` records for `schengenstart.com` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `AAAA` records → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - `CNAME` for `www` → `<your-github-username>.github.io`
-6. Recommended: verify the domain in GitHub (Settings → Pages → verified domains) to prevent takeover.
+The site is deployed by Cloudflare from the `main` branch of `github.com/terry81/schengenstart`. Every push to `main` triggers a new build.
 
-## Deploy to Cloudflare Pages
-
-The same build runs on Cloudflare Pages with no code changes. `public/_headers` adds security headers, long-term caching for hashed assets, and `noindex` on the `*.pages.dev` addresses so only schengenstart.com gets indexed.
-
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick the repository (private is fine).
-2. Framework preset: **Astro**. Build command: `npm run build`. Output directory: `dist`.
-3. If the build complains about the Node version, add the environment variable `NODE_VERSION` = `24`.
-4. Every push to `main` deploys to production; other branches get their own preview link.
-5. Custom domain (after choosing Cloudflare): Pages project → Custom domains → add `schengenstart.com` and `www.schengenstart.com`. The bare domain requires the domain's DNS to be on Cloudflare (free; change the nameservers at the registrar).
-6. Redirect `www` to the bare domain: Rules → Redirect Rules → template "Redirect from WWW to root".
-7. Optional: Pages project → Metrics → enable Web Analytics (cookie-free; the CSP already allows it).
-
-### Cloudflare Workers (if the project was created as a Worker)
-
-If Cloudflare created a Worker instead of a Pages project, it deploys with `npx wrangler deploy`, which reads `wrangler.jsonc` and uploads `dist` as static assets.
-
-- Settings → Build → Build command: `npm run build`; Deploy command: `npx wrangler deploy`.
-- The Worker name in the dashboard must match `"name"` in `wrangler.jsonc` (`schengenstart`).
-- The site appears at `schengenstart.<your-subdomain>.workers.dev`; `public/_headers` applies there too.
-
-## Choosing between GitHub Pages and Cloudflare
-
-Deploy to both first, before pointing the real domain anywhere:
-
-- Cloudflare: the default address `schengenstart.pages.dev` works immediately.
-- GitHub Pages: the site expects to live at the root of a domain, so a project address like `<user>.github.io/<repo>/` breaks its links. Either name the repository `<user>.github.io`, or set a temporary custom domain such as `gh.schengenstart.com` in Settings → Pages (DNS: `CNAME gh` → `<user>.github.io`).
-
-Test from the target countries with https://check-host.net (HTTP check from Russia, Kazakhstan, Ukraine and others) and ask people in those countries to open both on their phones. Point schengenstart.com at the winner and disable the other deployment.
-
-The canonical URLs always point to https://schengenstart.com, so the test deployments do not compete with the real domain in search.
+- Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+- `wrangler.jsonc` uploads `dist` as static assets; the Worker name in the dashboard must match `"name"` (`schengenstart`).
+- `public/_headers` adds security headers and long-term caching for hashed assets.
+- Canonical tags always point to https://schengenstart.com. Once the custom domain works, disable the `workers.dev` address (Worker → Settings → Domains & Routes) so the site is reachable only on schengenstart.com.
+- If the build complains about the Node version, set the build environment variable `NODE_VERSION` = `24`.
+- Custom domain: Worker → Settings → Domains & Routes → add `schengenstart.com` and `www.schengenstart.com`. Redirect `www` to the bare domain with Rules → Redirect Rules → "Redirect from WWW to root".
+- Optional: enable Cloudflare Web Analytics (cookie-free; the CSP already allows it).
+- Access from Russia: Russian providers have been known to throttle Cloudflare. Check from time to time with https://check-host.net.
 
 ## Security headers
 
-- Content Security Policy is generated by Astro (`security.csp` in `astro.config.mjs`) as a `<meta>` tag with hashes of every inline script and style, so it works on both hosts.
+- Content Security Policy is generated by Astro (`security.csp` in `astro.config.mjs`) as a `<meta>` tag with hashes of every inline script and style, so it works on any host.
 - Do not add inline `style="..."` attributes or `<script is:inline>` blocks — they would be blocked by the CSP. Use classes and regular `<script>` tags.
-- `frame-ancestors`, HSTS and the other headers in `public/_headers` only apply on Cloudflare; GitHub Pages ignores that file.
+- `frame-ancestors`, HSTS and the other response headers come from `public/_headers`.
 
 ## After launch
 

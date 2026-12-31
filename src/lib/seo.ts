@@ -44,7 +44,6 @@ export function organization(locale: Locale, description: string): Json {
   if (site.email) org.email = site.email;
   if (site.openingHours) org.openingHours = site.openingHours;
   const sameAs = [...site.sameAs];
-  if (site.telegramChannel) sameAs.push(`https://t.me/${site.telegramChannel}`);
   if (sameAs.length) org.sameAs = sameAs;
   org.founder = { '@id': lawyerId };
   org.employee = { '@id': lawyerId };

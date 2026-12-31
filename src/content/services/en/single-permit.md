@@ -2,10 +2,11 @@
 key: single-permit
 url: work-and-residence-permit
 order: 1
+name: Employment
 title: Single work and residence permit in Bulgaria
 seoTitle: Bulgaria Work Permit and Residence for Non-EU Nationals (Single Permit) | SchengenStart
 description: How to get a single work and residence permit in Bulgaria through an employer. Requirements, documents, timelines and EU prospects. Attorney-led support.
-summary: The main route for employees — a Bulgarian employer obtains your right to work and reside in one document.
+summary: For working with a Bulgarian employer.
 lead: The single permit is one document that lets you both work and live in Bulgaria. Your Bulgarian employer files with the Migration Directorate, and the Employment Agency decides on access to the labour market. We prepare the file so it is not sent back for corrections.
 duration: usually 2–4 months
 validity: up to 3 years, renewable

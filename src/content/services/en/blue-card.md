@@ -2,10 +2,11 @@
 key: blue-card
 url: eu-blue-card
 order: 2
+name: EU Blue Card
 title: EU Blue Card in Bulgaria
 seoTitle: EU Blue Card Bulgaria — Requirements, Timeline, Moving to Another EU Country | SchengenStart
 description: The EU Blue Card in Bulgaria for university-educated professionals. Requirements, documents, timelines and the right to move to another EU country after 12 months.
-summary: For university-educated professionals with a high salary. The best route if your goal is to work in another EU country.
+summary: For degree holders — with the right to move within the EU.
 lead: The EU Blue Card is a work and residence permit for highly qualified professionals. Its main advantage is mobility. After 12 months of work in Bulgaria, you can move to work in another EU country through a simplified procedure.
 duration: usually 1–3 months
 validity: for the term of the employment contract, renewable

@@ -10,6 +10,7 @@ const services = defineCollection({
     key: z.string(),
     url: z.string(),
     order: z.number(),
+    name: z.string(),
     title: z.string(),
     seoTitle: z.string(),
     description: z.string(),

@@ -18,15 +18,12 @@ Requires Node 22.23+ (CI uses the version in `.nvmrc`).
 
 | Field | Example | Effect |
 |---|---|---|
-| `telegram` | `schengenstart` (username, no @) | Telegram buttons everywhere |
-| `whatsapp` | `+359888123456` | WhatsApp buttons with pre-filled messages (quiz result) |
-| `viber`, `phone`, `email` | | Contact buttons, footer, structured data |
-| `bookingUrl` | Cal.com link | "Pick a consultation time" button |
+| `email`, `phone` | | The only contact channels: buttons, footer, contacts page, structured data |
 | `address.street`, `postalCode` | | Office address, map link, LocalBusiness schema |
 | `geo` | coordinates of the office | LocalBusiness schema |
 | `lawyer.name`, `barNumber`, `photo` | | "Reviewed by attorney …" on every page (E-E-A-T) |
 | `lawEntity`, `serviceEntity` | company names | Footer and privacy policy |
-| `telegramChannel`, `sameAs` | channel username, Google Business Profile URL | `sameAs` in schema |
+| `sameAs` | Google Business Profile URL | `sameAs` in schema |
 | `prices` | `{ 'blue-card': 900 }` | Shows "from €900"; `null` shows "on request" |
 
 Empty values are simply hidden — nothing breaks.

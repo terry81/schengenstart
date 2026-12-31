@@ -6,11 +6,6 @@ export const site = {
   foundingYear: 2027,
   email: 'contact@schengenstart.com',
   phone: '+359 88 525 9731',
-  telegram: '',
-  telegramChannel: '',
-  whatsapp: '',
-  viber: '',
-  bookingUrl: '',
   address: {
     street: '',
     postalCode: '',
@@ -42,7 +37,7 @@ export const site = {
 
 export const prices: Record<string, number | null> = {
   consultation: null,
-  'single-permit': null,
+  'single-permit': 1000,
   'blue-card': null,
   company: null,
   'bulgarian-origin': null,

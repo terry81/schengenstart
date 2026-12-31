@@ -2,10 +2,11 @@
 key: retirees
 url: residence-for-retirees
 order: 6
+name: Retirees
 title: Bulgarian residence for retirees
 seoTitle: Bulgarian Residence for Retirees — Requirements, Documents, Timeline | SchengenStart
 description: How a pensioner can get residence in Bulgaria. Proof of pension, housing, insurance, documents and timelines. Life by the sea in the EU at an affordable cost.
-summary: For people whose pension supports them. Life in the EU by the sea or in the mountains at an affordable cost.
+summary: For people living on a pension.
 lead: Foreigners who receive a pension sufficient to live in Bulgaria can obtain an extended residence permit. It is one of the most straightforward routes. You prove your pension, housing and insurance, and we prepare the documents and handle the filing.
 duration: usually 2–3 months
 validity: usually 1 year, renewable

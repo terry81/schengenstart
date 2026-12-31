@@ -4,7 +4,8 @@ import ServiceCard from '../components/ServiceCard.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import LawyerBadge from '../components/LawyerBadge.astro';
-import LawyerSection from '../components/LawyerSection.astro';
+import LawyerAvatar from '../components/LawyerAvatar.astro';
+import { site } from '../config/site';
 import { staticPath, guidePath, type Locale } from '../i18n/locales';
 import { t } from '../i18n';
 import { getServices, findGuide, type Alternate } from '../lib/registry';
@@ -40,14 +41,11 @@ const euHref = eu ? guidePath(locale, eu.data.url, eu.data.standalone) : staticP
         <p class="lead">{h.lead}</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={staticPath(locale, 'quiz')}>{dict.cta.quiz}</a>
-          <a class="btn btn--ghost" href={staticPath(locale, 'contacts')}>{dict.cta.consult}</a>
+          <a class="btn btn--ghost" href={staticPath(locale, 'contacts')}>{dict.cta.contact}</a>
         </div>
         <div class="hero-lawyer">
           <LawyerBadge locale={locale} />
         </div>
-        <ul class="checklist hero-points">
-          {h.points.map((p) => <li>{p}</li>)}
-        </ul>
       </div>
       <a class="route card" href={euHref}>
         <p class="route-title">{h.timelineTitle}</p>
@@ -68,70 +66,43 @@ const euHref = eu ? guidePath(locale, eu.data.url, eu.data.standalone) : staticP
 
   <section class="section">
     <div class="wrap">
-      <LawyerSection locale={locale} />
-    </div>
-  </section>
-
-  <section class="section section--tint">
-    <div class="wrap">
-      <h2>{h.whyTitle}</h2>
-      <div class="grid grid--3">
-        {
-          h.why.map((w) => (
-            <div class="card">
-              <h3>{w.title}</h3>
-              <p>{w.text}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
       <h2>{h.servicesTitle}</h2>
-      <p class="lead">{h.servicesLead}</p>
       <div class="grid grid--3">
         {services.map((s) => <ServiceCard locale={locale} entry={s} />)}
       </div>
-      <p class="all"><a href={staticPath(locale, 'services')}>{dict.common.allServices} →</a></p>
     </div>
   </section>
 
   <section class="section section--tint">
-    <div class="wrap">
-      <h2>{h.howTitle}</h2>
-      <div class="grid grid--4">
-        {
-          h.how.map((s, i) => (
-            <div class="card">
-              <span class="num">{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
-          ))
-        }
+    <div class="wrap split">
+      <div class="lawyer">
+        <LawyerAvatar locale={locale} size="lg" />
+        <div>
+          <p class="lawyer-name">{site.lawyer.name[locale]}</p>
+          <p class="muted">{dict.lawyer.title}</p>
+          <p>{h.lawyerText}</p>
+          <a href={staticPath(locale, 'about')}>{dict.lawyer.more} →</a>
+        </div>
+      </div>
+      <div>
+        <h2>{h.howTitle}</h2>
+        <ol class="how">
+          {
+            h.how.map((s) => (
+              <li>
+                <strong>{s.title}</strong>
+                <span>{s.text}</span>
+              </li>
+            ))
+          }
+        </ol>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap">
-      <h2>{h.trustTitle}</h2>
-      <div class="grid grid--4">
-        {
-          h.trust.map((s) => (
-            <div>
-              <h3>{s.title}</h3>
-              <p class="muted">{s.text}</p>
-            </div>
-          ))
-        }
-      </div>
-      <div class="narrow">
-        <Faq title={dict.common.faqTitle} items={h.faq} />
-      </div>
+    <div class="wrap narrow">
+      <Faq title={dict.common.faqTitle} items={h.faq} />
     </div>
   </section>
 
@@ -154,17 +125,12 @@ const euHref = eu ? guidePath(locale, eu.data.url, eu.data.standalone) : staticP
 
   @media (min-width: 960px) {
     .hero-grid {
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.3fr 1fr;
     }
   }
 
   .hero-lawyer {
-    margin-top: 1.75rem;
-  }
-
-  .hero-points {
-    margin-top: 1.5rem;
-    color: var(--muted);
+    margin-top: 2rem;
   }
 
   .route {
@@ -195,18 +161,20 @@ const euHref = eu ? guidePath(locale, eu.data.url, eu.data.standalone) : staticP
 
   .route li {
     position: relative;
-    padding: 0 0 1rem 2rem;
+    padding: 0 0 0.9rem 2rem;
     border-left: 2px dashed var(--navy-100);
     margin-left: 0.5rem;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+    align-items: baseline;
   }
 
   .route li::before {
     content: '';
     position: absolute;
     left: -0.5rem;
-    top: 0.25rem;
+    top: 0.3rem;
     width: 0.9rem;
     height: 0.9rem;
     border-radius: 50%;
@@ -238,8 +206,77 @@ const euHref = eu ? guidePath(locale, eu.data.url, eu.data.standalone) : staticP
     color: var(--navy-700);
   }
 
-  .all {
-    margin-top: 1.5rem;
-    font-weight: 600;
+  .split {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .split {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .lawyer {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  @media (max-width: 560px) {
+    .lawyer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .lawyer-name {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    color: var(--navy-900);
+    margin-bottom: 0.1rem;
+  }
+
+  .how {
+    list-style: none;
+    counter-reset: how;
+    margin: 0;
+    padding: 0;
+  }
+
+  .how li {
+    counter-increment: how;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 1.25rem 3rem;
+  }
+
+  .how li:last-child {
+    padding-bottom: 0;
+  }
+
+  .how li::before {
+    content: counter(how);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2.1rem;
+    height: 2.1rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gold-100);
+    color: var(--gold-600);
+    font-weight: 700;
+  }
+
+  .how strong {
+    color: var(--navy-900);
+  }
+
+  .how span {
+    color: var(--muted);
   }
 </style>

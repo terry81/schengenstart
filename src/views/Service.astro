@@ -7,12 +7,11 @@ import EuBox from '../components/EuBox.astro';
 import Faq from '../components/Faq.astro';
 import AuthorBox from '../components/AuthorBox.astro';
 import ContactButtons from '../components/ContactButtons.astro';
-import CtaBand from '../components/CtaBand.astro';
 import LawyerBadge from '../components/LawyerBadge.astro';
 import { prices } from '../config/site';
-import { staticPath, servicePath, type Locale } from '../i18n/locales';
+import { staticPath, type Locale } from '../i18n/locales';
 import { t } from '../i18n';
-import { getServices, type Alternate } from '../lib/registry';
+import type { Alternate } from '../lib/registry';
 import { formatPrice } from '../lib/contact';
 import { breadcrumbs, faqPage, service, webPage } from '../lib/seo';
 
@@ -27,7 +26,6 @@ const d = entry.data;
 const dict = t(locale);
 const { Content } = await render(entry);
 const price = formatPrice(locale, d.key, dict.common.priceFrom, dict.common.priceOnRequest);
-const others = (await getServices(locale)).filter((s) => s.data.key !== d.key);
 const crumbs = [
   { name: dict.common.home, path: staticPath(locale, 'home') },
   { name: dict.nav.services, path: staticPath(locale, 'services') },
@@ -79,26 +77,11 @@ const message = `${dict.common.interestedIn}: ${d.title}`;
       <div class="card">
         <p class="muted small">{dict.common.ourPrice}</p>
         <p class="price">{price}</p>
-        <p class="small muted">{dict.common.stateFees}</p>
         <ContactButtons locale={locale} message={message} subject={d.title} />
         <p class="small"><a href={staticPath(locale, 'quiz')}>{dict.cta.quiz} →</a></p>
       </div>
-      <nav class="card related" aria-label={dict.common.related}>
-        <p class="head">{dict.common.related}</p>
-        <ul>
-          {
-            others.map((s) => (
-              <li>
-                <a href={servicePath(locale, s.data.url)}>{s.data.title}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
     </aside>
   </div>
-
-  <CtaBand locale={locale} />
 </Base>
 
 <style>
@@ -114,10 +97,6 @@ const message = `${dict.common.interestedIn}: ${d.title}`;
     margin-bottom: 1rem;
   }
 
-  .related {
-    margin-top: 1.25rem;
-  }
-
   .aside-lawyer {
     margin-bottom: 1.25rem;
   }
@@ -127,18 +106,4 @@ const message = `${dict.common.interestedIn}: ${d.title}`;
     width: 100%;
   }
 
-  .head {
-    font-weight: 600;
-    color: var(--navy-900);
-  }
-
-  .related ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .related li {
-    margin-bottom: 0.5rem;
-  }
 </style>

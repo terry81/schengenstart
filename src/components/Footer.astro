@@ -30,7 +30,7 @@ const year = new Date().getFullYear();
         {
           services.map((s) => (
             <li>
-              <a href={servicePath(locale, s.data.url)}>{s.data.title}</a>
+              <a href={servicePath(locale, s.data.url)}>{s.data.name}</a>
             </li>
           ))
         }

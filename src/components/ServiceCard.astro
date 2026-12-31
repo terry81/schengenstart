@@ -1,19 +1,31 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { servicePath, type Locale } from '../i18n/locales';
-import { t } from '../i18n';
 
 interface Props {
   locale: Locale;
   entry: CollectionEntry<'services'>;
 }
 const { locale, entry } = Astro.props;
-const dict = t(locale);
 ---
 
-<a class="card card--link" href={servicePath(locale, entry.data.url)}>
-  <h3>{entry.data.title}</h3>
+<a class="card card--link service" href={servicePath(locale, entry.data.url)}>
+  <h3>{entry.data.name}</h3>
   <p>{entry.data.summary}</p>
-  <p class="eu-tag">{entry.data.eu[0]}</p>
-  <span class="more">{dict.common.readMore} →</span>
+  <span class="more" aria-hidden="true">→</span>
 </a>
+
+<style>
+  .service {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .service p {
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .service .more {
+    padding-top: 0.6rem;
+  }
+</style>

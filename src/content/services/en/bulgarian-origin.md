@@ -2,10 +2,11 @@
 key: bulgarian-origin
 url: citizenship-by-bulgarian-origin
 order: 4
+name: Citizenship by origin
 title: Bulgarian citizenship by origin
 seoTitle: Bulgarian Citizenship by Origin — Certificate, Permanent Residence, EU Passport | SchengenStart
 description: Bulgarian citizenship by Bulgarian origin for descendants of Bulgarians from Moldova, Ukraine and other countries. Certificate of origin, permanent residence, naturalisation. An EU passport.
-summary: For descendants of Bulgarians — the shortest route to EU citizenship. A certificate of origin, permanent residence and simplified naturalisation.
+summary: For descendants of Bulgarians — the shortest route to an EU passport.
 lead: If you have Bulgarian ancestors, you can obtain Bulgarian citizenship — and with it EU citizenship — through a simplified procedure. The route has three stages. A certificate of Bulgarian origin, permanent residence and naturalisation. We help you find archival documents and guide you through every stage.
 duration: from 1 year to several years
 validity: citizenship is permanent

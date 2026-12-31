@@ -2,10 +2,11 @@
 key: company
 url: residence-through-business
 order: 3
+name: Business
 title: Bulgarian residence through business
 seoTitle: Bulgarian Residence Through a Company — Requirements and Real Options | SchengenStart
 description: How to get Bulgarian residence through business — a company, a trade representative office or self-employment. Requirements, 10% tax, and the truth about "open a company, get residence".
-summary: For entrepreneurs — a company, a representative office of a foreign firm, or self-employment. 10% corporate tax.
+summary: For entrepreneurs and the self-employed.
 lead: Simply registering a company in Bulgaria does not give you residence. The law provides several business routes, each with requirements on investment, job creation or activity. We pick the route that fits your business and take you through company registration and the residence permit.
 duration: usually 2–6 months
 validity: usually 1 year, renewable

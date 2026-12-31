@@ -2,10 +2,11 @@
 key: family
 url: family-reunification
 order: 5
+name: Family reunification
 title: Family reunification in Bulgaria
 seoTitle: Family Reunification in Bulgaria — Residence for Spouses and Children | SchengenStart
 description: Bulgarian residence for the spouse, children and parents of a foreign resident, or of a Bulgarian or EU citizen. Housing, income and insurance requirements, documents and timelines.
-summary: For spouses, children and parents of people already living in Bulgaria, and for families of Bulgarian and EU citizens.
+summary: For spouses, children and parents.
 lead: If you or a close relative already live in Bulgaria legally, your family can get residence through family reunification. The requirements depend on the status of the person you are joining. That can be a foreign resident, a Blue Card holder, a Bulgarian citizen or a citizen of another EU country.
 duration: usually 2–4 months
 validity: usually matches the family member's permit

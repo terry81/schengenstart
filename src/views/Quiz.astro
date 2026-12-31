@@ -22,7 +22,7 @@ const crumbs = [
 ];
 const data = {
   routes: Object.fromEntries(
-    services.map((s) => [s.data.key, { title: s.data.title, url: servicePath(locale, s.data.url), eu: s.data.eu[0] }]),
+    services.map((s) => [s.data.key, { title: s.data.name, url: servicePath(locale, s.data.url), eu: s.data.eu[0] }]),
   ),
   notes: q.notes,
   questions: q.questions.map((x) => ({ id: x.id, label: x.label, options: x.options })),
@@ -36,8 +36,6 @@ const data = {
     readMore: dict.common.readMore,
   },
   channels: {
-    telegram: site.telegram ? `https://t.me/${site.telegram}` : '',
-    whatsapp: site.whatsapp ? `https://wa.me/${site.whatsapp.replace(/\D/g, '')}` : '',
     email: site.email,
     emailSubject: q.resultTitle,
   },
@@ -99,8 +97,6 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
           <p>{q.nextText}</p>
           <div class="btn-row" id="quiz-actions">
             <a class="btn btn--primary" id="quiz-mail" hidden>{site.email}</a>
-            <a class="btn btn--ghost" id="quiz-wa" hidden target="_blank" rel="noopener">{dict.cta.whatsapp}</a>
-            <a class="btn btn--ghost" id="quiz-tg" hidden target="_blank" rel="noopener">{dict.cta.telegram}</a>
             <button class="btn btn--ghost" type="button" id="quiz-copy">{q.copy}</button>
           </div>
           <p class="small"><a href={staticPath(locale, 'contacts')}>{dict.nav.contacts} →</a></p>

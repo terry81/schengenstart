@@ -4,11 +4,10 @@ import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Faq from '../components/Faq.astro';
 import AuthorBox from '../components/AuthorBox.astro';
-import CtaBand from '../components/CtaBand.astro';
 import LawyerBadge from '../components/LawyerBadge.astro';
-import { staticPath, servicePath, type Locale } from '../i18n/locales';
+import { staticPath, type Locale } from '../i18n/locales';
 import { t } from '../i18n';
-import { getServices, type Alternate } from '../lib/registry';
+import type { Alternate } from '../lib/registry';
 import { article, breadcrumbs, faqPage } from '../lib/seo';
 
 interface Props {
@@ -21,7 +20,6 @@ const { locale, path, alternates, entry } = Astro.props;
 const d = entry.data;
 const dict = t(locale);
 const { Content } = await render(entry);
-const services = await getServices(locale);
 const crumbs = [
   { name: dict.common.home, path: staticPath(locale, 'home') },
   ...(d.standalone ? [] : [{ name: dict.nav.guides, path: staticPath(locale, 'guides') }]),
@@ -63,32 +61,14 @@ const crumbs = [
         <p class="small muted">{dict.common.ctaText}</p>
         <a class="btn btn--primary" href={staticPath(locale, 'quiz')}>{dict.cta.quizShort}</a>
       </div>
-      <nav class="card related" aria-label={dict.nav.services}>
-        <p class="head">{dict.nav.services}</p>
-        <ul>
-          {
-            services.map((s) => (
-              <li>
-                <a href={servicePath(locale, s.data.url)}>{s.data.title}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
     </aside>
   </div>
-
-  <CtaBand locale={locale} />
 </Base>
 
 <style>
   .head {
     font-weight: 600;
     color: var(--navy-900);
-  }
-
-  .related {
-    margin-top: 1.25rem;
   }
 
   .aside-lawyer {
@@ -98,15 +78,5 @@ const crumbs = [
   .aside-lawyer :global(.badge) {
     border-radius: var(--radius);
     width: 100%;
-  }
-
-  .related ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .related li {
-    margin-bottom: 0.5rem;
   }
 </style>

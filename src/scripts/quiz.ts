@@ -6,7 +6,7 @@ type QuizData = {
   notes: Record<string, string>;
   questions: Question[];
   text: Record<string, string>;
-  channels: { telegram: string; whatsapp: string; email: string; emailSubject: string };
+  channels: { email: string; emailSubject: string };
 };
 
 export type Answers = Record<string, string>;
@@ -64,8 +64,6 @@ export function initQuiz(): void {
   const routesBox = el<HTMLElement>('quiz-routes');
   const notesWrap = el<HTMLElement>('quiz-notes-wrap');
   const notesList = el<HTMLUListElement>('quiz-notes');
-  const wa = el<HTMLAnchorElement>('quiz-wa');
-  const tg = el<HTMLAnchorElement>('quiz-tg');
   const mail = el<HTMLAnchorElement>('quiz-mail');
   const copy = el<HTMLButtonElement>('quiz-copy');
   let summary = '';
@@ -130,10 +128,6 @@ export function initQuiz(): void {
       .trim();
 
     const ch = data.channels;
-    wa.hidden = !ch.whatsapp;
-    if (ch.whatsapp) wa.href = `${ch.whatsapp}?text=${encodeURIComponent(summary)}`;
-    tg.hidden = !ch.telegram;
-    if (ch.telegram) tg.href = ch.telegram;
     mail.hidden = !ch.email;
     if (ch.email) {
       mail.href = `mailto:${ch.email}?subject=${encodeURIComponent(ch.emailSubject)}&body=${encodeURIComponent(summary).replace(/%0A/g, '%0D%0A')}`;

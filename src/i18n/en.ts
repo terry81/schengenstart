@@ -5,7 +5,7 @@ export const en: Dict = {
     tagline: 'Your legal start in the EU',
     homeTitle: 'EU Residence Through Bulgaria With an Attorney — Work, Business, Citizenship | SchengenStart',
     homeDescription:
-      'Attorney Angel Dimitrov, member of the Sofia Bar Association: Bulgarian residence and work permits, the EU Blue Card and Bulgarian citizenship for non-EU nationals. Fixed fees, consultations in English and Russian.',
+      'An immigration team led by attorney Angel Dimitrov, member of the Sofia Bar Association: Bulgarian residence and work permits, the EU Blue Card and Bulgarian citizenship. Fixed fees, consultations in English and Russian.',
   },
   lawyer: {
     title: 'Attorney-at-law, member of the Sofia Bar Association',
@@ -17,25 +17,36 @@ export const en: Dict = {
       'Bulgarian citizenship',
       'Appeals against administrative refusals',
     ],
-    badge: 'Every case is handled by an attorney',
-    eyebrow: 'Who handles your case',
+    badge: 'Supervised by an attorney',
+    eyebrow: 'The attorney',
     sectionTitle: 'Your attorney — Angel Dimitrov',
     bio: [
       'Angel Dimitrov is a seasoned attorney-at-law and a member of the Sofia Bar Association. His practice focuses on the legal status of foreign nationals in Bulgaria: residence and work permits, family reunification, citizenship and appeals against refusals.',
-      'SchengenStart is not a visa agency or an intermediary. Every case goes through the attorney: he assesses the legal basis, reviews documents before filing and represents clients before the authorities and in court.',
+      'SchengenStart is not a visa agency or an intermediary. Cases are handled by a team of immigration procedure specialists, and the attorney leads their work: he assesses the legal basis, supervises document preparation and represents clients in court.',
       'As an attorney, Angel Dimitrov bears professional liability for his work and is bound by attorney–client privilege. That is legal protection no intermediary can offer.',
     ],
     credentials: [
       'Member of the Sofia Bar Association',
       'Long-standing practice in immigration law',
-      'Representation before the Migration Directorate, the Employment Agency and administrative courts',
+      'Supervision of every case and representation in administrative courts',
       'Professional liability and attorney–client privilege',
     ],
     years: 'years in practice',
     more: 'More about the attorney',
-    asideTitle: 'Your case is handled by',
+    asideTitle: 'Your case is supervised by',
     reviewed: 'Reviewed by attorney',
     verify: 'Sofia Bar Association register',
+  },
+  team: {
+    eyebrow: 'Who works on your case',
+    title: 'A team led by an attorney',
+    text: 'Your case is handled by a team of immigration procedure specialists. They prepare and file your documents and represent clients before the authorities, while attorney Angel Dimitrov supervises every stage and represents clients in court.',
+    points: [
+      'Experience in immigration procedures, especially in representing foreign nationals before the Migration Directorate, the Employment Agency and other authorities',
+      'Preparation, translation and legalisation of documents',
+      'Filing applications, tracking deadlines and answering requests from the authorities',
+      'Communication with you in English and Russian',
+    ],
   },
   nav: {
     euRoutes: 'Routes to the EU',
@@ -81,7 +92,7 @@ export const en: Dict = {
   },
   footer: {
     about:
-      'SchengenStart is the legal practice of attorney Angel Dimitrov, member of the Sofia Bar Association. We help non-EU nationals move to Bulgaria legally and build a path to rights across the European Union.',
+      'SchengenStart is a team of immigration specialists led by attorney Angel Dimitrov, member of the Sofia Bar Association. We help non-EU nationals move to Bulgaria legally and build a path to rights across the European Union.',
     disclaimer:
       'Information on this site is general and is not legal advice. Decisions on applications are made by public authorities — we guarantee a correctly prepared procedure, not the outcome.',
     independent:
@@ -93,7 +104,7 @@ export const en: Dict = {
   home: {
     eyebrow: 'Bulgaria is your entry point to the EU',
     h1: 'Move to the European Union legally — through Bulgaria',
-    lead: 'Residence, work, business and citizenship — with an attorney, at a fixed fee.',
+    lead: 'Residence, work, business and citizenship — supervised by an attorney, at a fixed fee.',
     timelineTitle: 'Your route',
     timeline: [
       { title: 'Bulgarian residence', text: 'work, business, family or retirement' },
@@ -103,17 +114,16 @@ export const en: Dict = {
       { title: 'EU citizenship', text: 'a Bulgarian passport' },
     ],
     servicesTitle: 'How we can help',
-    lawyerText: 'Personally handles every case — from assessing your chances to representing you in court.',
     howTitle: 'How we work',
     how: [
       { title: 'Tell us your situation', text: 'Take the test or email us.' },
-      { title: 'Consultation with the attorney', text: 'A plan, a timeline and a fixed fee in a contract.' },
-      { title: 'Documents and filing', text: 'We stay with your case until you hold your residence card.' },
+      { title: 'Consultation', text: 'A plan, a timeline and a fixed fee in a contract.' },
+      { title: 'Documents and filing', text: 'The team prepares and files your documents under the attorney’s supervision — until you hold your residence card.' },
     ],
     faq: [
       {
         q: 'Who will handle my case?',
-        a: 'Attorney Angel Dimitrov, member of the Sofia Bar Association, with long-standing practice in immigration law. The legal assessment, document review and court representation are done by the attorney personally.',
+        a: 'A team of specialists experienced in immigration procedures, especially in representing foreign nationals before the authorities. Their work is supervised by attorney Angel Dimitrov, member of the Sofia Bar Association, who reviews key decisions and documents and represents clients in court.',
       },
       {
         q: 'Can I work in Germany or another EU country with a Bulgarian residence permit?',
@@ -154,7 +164,7 @@ export const en: Dict = {
     service: 'Service',
     price: 'Fee',
     rows: {
-      consultation: 'Consultation with the attorney (credited towards your package)',
+      consultation: 'Consultation (credited towards your package)',
       'single-permit': 'Single work and residence permit',
       'blue-card': 'EU Blue Card',
       company: 'Residence through business',
@@ -186,10 +196,10 @@ export const en: Dict = {
     restart: 'Start again',
     required: 'Please answer all questions.',
     resultTitle: 'Your possible routes',
-    resultLead: 'This is a preliminary assessment. The attorney will draw up the exact plan at the consultation after reviewing your documents.',
+    resultLead: 'This is a preliminary assessment. We will draw up the exact plan at the consultation after reviewing your documents.',
     notesTitle: 'Keep in mind',
     nextTitle: 'Next step',
-    nextText: 'Email us your result — we will reply and offer a consultation slot with the attorney.',
+    nextText: 'Email us your result — we will reply and offer a consultation slot.',
     copy: 'Copy result',
     copied: 'Copied',
     noMatch: 'Your answers need an individual review — email us and we will find the right route.',
@@ -274,9 +284,6 @@ export const en: Dict = {
     description: 'Attorney Angel Dimitrov, member of the Sofia Bar Association, and the SchengenStart team: long-standing practice in immigration law, residence, citizenship and appeals.',
     h1: 'Attorney Angel Dimitrov and team',
     lead: 'A legal practice helping people from outside the EU move to Bulgaria legally — and build a path to rights across the European Union.',
-    teamTitle: 'Team',
-    consultantTitle: 'Immigration procedure consultants',
-    consultantText: 'They know the procedures of the Migration Directorate, the Employment Agency and the State Agency for Bulgarians Abroad in detail: requirements, timelines and the usual reasons for refusal.',
     valuesTitle: 'Our principles',
     values: [
       { title: 'Honesty', text: 'We tell you which chances are real and which are not. We never promise guaranteed decisions — nobody can.' },
@@ -291,7 +298,7 @@ export const en: Dict = {
     title: 'Contact — Bulgarian Residence Consultation | SchengenStart',
     description: 'Email the SchengenStart attorney at contact@schengenstart.com. Consultations on Bulgarian residence and citizenship in English and Russian, office in Sofia.',
     h1: 'Contact',
-    lead: 'Email is the best way to reach us. All correspondence on your case stays in one place, and the attorney can reply in detail. We reply within one business day.',
+    lead: 'Email is the best way to reach us. All correspondence on your case stays in one place, and we can reply in detail. We reply within one business day.',
     emailTitle: 'Email us',
     emailText: 'This is our main channel. So that we can give you a substantive answer in our first reply, please include:',
     emailPoints: [

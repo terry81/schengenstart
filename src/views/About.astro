@@ -47,12 +47,13 @@ const page = { ...webPage(path, p.title, p.description, locale, 'ProfilePage'), 
   </section>
 
   <section class="section section--tint">
-    <div class="wrap">
-      <h2>{p.teamTitle}</h2>
-      <div class="card narrow">
-        <h3>{p.consultantTitle}</h3>
-        <p>{p.consultantText}</p>
-      </div>
+    <div class="wrap narrow">
+      <span class="eyebrow">{dict.team.eyebrow}</span>
+      <h2>{dict.team.title}</h2>
+      <p>{dict.team.text}</p>
+      <ul class="checklist">
+        {dict.team.points.map((x) => <li>{x}</li>)}
+      </ul>
     </div>
   </section>
 

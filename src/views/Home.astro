@@ -75,14 +75,17 @@ const euHref = eu ? guidePath(locale, eu.data.url, eu.data.standalone) : staticP
 
   <section class="section section--tint">
     <div class="wrap split">
-      <div class="lawyer">
-        <LawyerAvatar locale={locale} size="lg" />
-        <div>
-          <p class="lawyer-name">{site.lawyer.name[locale]}</p>
-          <p class="muted">{dict.lawyer.title}</p>
-          <p>{h.lawyerText}</p>
-          <a href={staticPath(locale, 'about')}>{dict.lawyer.more} →</a>
-        </div>
+      <div>
+        <span class="eyebrow">{dict.team.eyebrow}</span>
+        <h2>{dict.team.title}</h2>
+        <p>{dict.team.text}</p>
+        <a class="lawyer" href={staticPath(locale, 'about')}>
+          <LawyerAvatar locale={locale} size="md" />
+          <span>
+            <span class="lawyer-name">{site.lawyer.name[locale]}</span>
+            <span class="muted small">{dict.lawyer.title}</span>
+          </span>
+        </a>
       </div>
       <div>
         <h2>{h.howTitle}</h2>
@@ -219,23 +222,28 @@ const euHref = eu ? guidePath(locale, eu.data.url, eu.data.standalone) : staticP
   }
 
   .lawyer {
-    display: flex;
-    gap: 1.5rem;
+    display: inline-flex;
+    gap: 0.9rem;
     align-items: center;
+    margin-top: 0.5rem;
+    text-decoration: none;
+    color: inherit;
   }
 
-  @media (max-width: 560px) {
-    .lawyer {
-      flex-direction: column;
-      align-items: flex-start;
-    }
+  .lawyer:hover .lawyer-name {
+    color: var(--gold-600);
+  }
+
+  .lawyer > span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
   }
 
   .lawyer-name {
     font-family: var(--font-serif);
-    font-size: 1.6rem;
+    font-size: 1.2rem;
     color: var(--navy-900);
-    margin-bottom: 0.1rem;
   }
 
   .how {

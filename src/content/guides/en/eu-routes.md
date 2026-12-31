@@ -78,4 +78,4 @@ Bulgarian citizenship is EU citizenship, with the right to live, work and study 
 
 ## Where to start
 
-Take the [test](/en/eligibility-check/) — in 2 minutes it shows the routes that fit you and their EU prospects. Or [email us](/en/contact/) and the attorney will review your situation.
+Take the [test](/en/eligibility-check/) — in 2 minutes it shows the routes that fit you and their EU prospects. Or [email us](/en/contact/) and we will review your situation.
